@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiz LAN</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">Q</div>
+        <div class="titles">
+          <div class="title">Quiz LAN</div>
+          <div class="subtitle" id="statusLine">En attente des joueurs…</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="pill" id="phasePill">Lobby</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card players">
+        <div class="cardHead">
+          <div class="h">Joueurs</div>
+          <div class="small" id="playersCount">0</div>
+        </div>
+        <div class="playerList" id="playerList"></div>
+      </section>
+
+      <section class="card game">
+        <div class="cardHead">
+          <div class="h">Manche</div>
+          <div class="small" id="roundLine">—</div>
+        </div>
+
+        <div class="gameArea">
+          <div class="answers" id="answers"></div>
+
+          <div class="questionBox">
+            <div class="qLabel">Question</div>
+            <div class="qText" id="questionText">Les réponses vont apparaître…</div>
+            <div class="timerLine" id="hideTimer">Réponses masquées dans —</div>
+          </div>
+
+          <div class="toastArea" id="toastArea"></div>
+        </div>
+      </section>
+
+      <section class="card admin" id="adminPanel" style="display:none;">
+        <div class="cardHead">
+          <div class="h">Admin (Stephane)</div>
+          <div class="small">Contrôle</div>
+        </div>
+
+        <div class="adminBody">
+          <div class="grid2">
+            <label class="field">
+              <span>Difficulté (1..5)</span>
+              <input type="number" id="cfgDifficulty" min="1" max="5" value="3">
+            </label>
+
+            <label class="field">
+              <span>Temps entre réponses (s)</span>
+              <input type="number" id="cfgReveal" min="0.2" max="5" step="0.1" value="1.0">
+            </label>
+
+            <label class="field">
+              <span>Masquer mauvaise réponse (s)</span>
+              <input type="number" id="cfgHide" min="1" max="15" step="0.5" value="3.0">
+            </label>
+
+            <label class="field">
+              <span>Source questions</span>
+              <select id="cfgSource">
+                <option value="auto">Auto</option>
+                <option value="csv">CSV</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>URL son de victoire (YouTube ou audio)</span>
+              <input type="text" id="cfgSound" placeholder="https://...">
+            </label>
+          </div>
+
+          <div class="adminActions">
+            <button class="btn" id="btnApply">Appliquer</button>
+            <button class="btn primary" id="btnStart">Start</button>
+            <button class="btn warn" id="btnPause">Pause / Reprendre</button>
+            <button class="btn danger" id="btnStop">Stop</button>
+          </div>
+
+          <div class="audioControls">
+            <div class="small">Contrôle musique victoire</div>
+            <div class="adminActions">
+              <button class="btn" id="btnSoundPlay">Play</button>
+              <button class="btn" id="btnSoundPause">Pause</button>
+              <button class="btn danger" id="btnSoundStop">Stop</button>
+            </div>
+          </div>
+
+          <div class="hint">
+            CSV: fichier <code>questions.csv</code> à la racine (colonnes: difficulty,question,a1..a5,correct_index).
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Join modal -->
+  <div class="modal" id="joinModal">
+    <div class="modalCard">
+      <div class="modalTitle">Rejoindre la room</div>
+      <div class="modalText">Entre un pseudo (20 caractères max). Tout le monde est dans la même room.</div>
+      <div class="modalRow">
+        <input id="nameInput" maxlength="20" placeholder="Pseudo…" />
+        <button class="btn primary" id="joinBtn">Entrer</button>
+      </div>
+      <div class="small" id="joinError"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="/static/main.js"></script>
+</body>
+</html>
